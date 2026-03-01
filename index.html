@@ -1,407 +1,317 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hello World!</title>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- bootstrap 4.0.0-beta.2 -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css" integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb" crossorigin="anonymous">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-    <!-- main style -->
-    <link rel="stylesheet" type="text/css" href="css/main.css?v=2018.09.20">
+    <title>Alan Diego Silva — QA Automation Portfolio</title>
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
-    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-    <!-- Global Site Tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/ns.html?id=GTM-PS3DT75"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments)};
-        gtag('js', new Date());
-        gtag('config', 'GTM-PS3DT75');
-    </script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --green: #4ade80;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 5rem 1.5rem 3rem; }
+        .hero img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent); margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 0.3rem; }
+        .hero h2 { font-size: 1.1rem; color: var(--accent); font-weight: 400; margin-bottom: 1rem; }
+        .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
+        .social { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .social a { color: var(--muted); font-size: 0.9rem; padding: 0.4rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; transition: all 0.2s; }
+        .social a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+        .stats { display: flex; gap: 2rem; justify-content: center; margin-top: 1.2rem; color: var(--muted); font-size: 0.85rem; }
+        .stats span { color: var(--text); font-weight: 600; }
+
+        /* Sections */
+        section { padding: 3rem 0; }
+        section h3 { font-size: 1.4rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+
+        /* Badges */
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .badge { background: var(--surface); border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 20px; font-size: 0.8rem; color: var(--muted); }
+
+        /* Project cards */
+        .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; transition: border-color 0.2s; }
+        .card:hover { border-color: var(--accent); }
+        .card h4 { margin-bottom: 0.5rem; font-size: 1.05rem; }
+        .card h4 a { color: var(--text); }
+        .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+        /* Articles */
+        .articles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .article-link { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; color: var(--text); font-size: 0.9rem; transition: border-color 0.2s; }
+        .article-link:hover { border-color: var(--accent); text-decoration: none; }
+        .article-link small { color: var(--muted); }
+
+        /* Experience */
+        .job { margin-bottom: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--border); }
+        .job:hover { border-left-color: var(--accent); }
+        .job-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.3rem; }
+        .job-header strong { font-size: 1rem; }
+        .job-header span { color: var(--muted); font-size: 0.85rem; }
+        .job ul { padding-left: 1.2rem; color: var(--muted); font-size: 0.9rem; }
+
+        /* Education & Certs */
+        .stacked li { margin-bottom: 0.5rem; color: var(--muted); font-size: 0.9rem; list-style: none; padding-left: 1rem; border-left: 2px solid var(--border); }
+
+        /* Footer */
+        footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .job-header { flex-direction: column; }
+        }
+    </style>
 </head>
 <body>
-<header>
-    <div class='slider-navigation'>
-        <div class='nav-pointer draggable'>
-            0/0
+
+<div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+        <img src="img/hd.jpg" alt="Alan Diego Silva">
+        <h1>Alan Diego Silva</h1>
+        <h2>Senior QA Automation Engineer</h2>
+        <p>9+ years in QA across finance, healthcare, retail, insurance &amp; telecom. Specializing in Playwright E2E automation, API testing, CI/CD integration, and QA strategy. EU-based in Lisbon, Portugal.</p>
+        <div class="social">
+            <a href="https://www.linkedin.com/in/alandiegosilva" target="_blank">LinkedIn</a>
+            <a href="https://github.com/4qu3l3c4r4" target="_blank">GitHub</a>
+            <a href="mailto:alan.diego.silva@outlook.com">Email</a>
+        </div>
+        <div class="stats">
+            <div><span>3K+</span> LinkedIn followers</div>
+            <div><span>500+</span> connections</div>
+            <div><span>10+</span> published articles</div>
         </div>
     </div>
-</header>
-<div class='site-container'>
-<!-- select style button -->
-<div class="btn-group" id="changestyle">
-    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span id="selstyle">Style Default</span>
-    </button>
-    <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="#" data-val="default">Style Default</a></li>
-        <li><a class="dropdown-item" href="#" data-val="space">Style Space</a></li>
-        <li><a class="dropdown-item" href="#" data-val="snow">Style Snow</a></li>
-    </ul>
-</div>
-<section class='intro'>
-    <div id='particles-js'></div>
-    <div class='wrap'>
-        <div class='content'>
-            <div class="profile-card">
-                <header>
-                    <!-- avatar -->
-                    <a><img src="img/hd.jpg" class="unselectable"></a>
-                    <!-- name -->
-                    <h1 class="unselectable">Alan Diego Silva</h1>
-                    <!-- role -->
-                    <h2 class="unselectable">Senior QA Automation Tester</h2>
-                </header>
-                <div class="profile-bio">
-                    <p class="unselectable">
-                        Senior QA automation lead focused on Playwright E2E,
-                        <br>API testing, CI/CD and QA strategy.
-                    </p>
+
+    <!-- Tech Stack -->
+    <section>
+        <h3>Tech Stack &amp; Tools</h3>
+        <div class="badges">
+            <span class="badge">Playwright</span>
+            <span class="badge">Selenium WebDriver</span>
+            <span class="badge">Cypress</span>
+            <span class="badge">Appium</span>
+            <span class="badge">Karate</span>
+            <span class="badge">Tricentis Tosca</span>
+            <span class="badge">Ranorex</span>
+            <span class="badge">UFT/QTP</span>
+            <span class="badge">Postman</span>
+            <span class="badge">JMeter</span>
+            <span class="badge">Java</span>
+            <span class="badge">TypeScript</span>
+            <span class="badge">Python</span>
+            <span class="badge">C#</span>
+            <span class="badge">BDD / Cucumber / Gherkin</span>
+            <span class="badge">Jenkins</span>
+            <span class="badge">GitHub Actions</span>
+            <span class="badge">Azure DevOps</span>
+            <span class="badge">GitLab CI</span>
+            <span class="badge">Bamboo</span>
+            <span class="badge">Docker</span>
+            <span class="badge">JIRA</span>
+            <span class="badge">TestRail</span>
+            <span class="badge">HP ALM</span>
+            <span class="badge">Confluence</span>
+            <span class="badge">Bugzilla</span>
+            <span class="badge">SQL / MySQL</span>
+            <span class="badge">Linux Shell</span>
+            <span class="badge">Kibana / Elastic</span>
+            <span class="badge">AWS</span>
+            <span class="badge">Salesforce Testing</span>
+            <span class="badge">Agile / Scrum / Kanban</span>
+            <span class="badge">ITIL V3</span>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section>
+        <h3>Featured Projects</h3>
+        <div class="projects">
+            <div class="card">
+                <h4><a href="https://github.com/4qu3l3c4r4/e2e-templates" target="_blank">E2E &amp; Test Automation Templates</a></h4>
+                <p>50+ production-ready test automation templates covering every layer of the testing pyramid — web, mobile, API, visual regression, accessibility, performance, security, contract testing, chaos engineering, and CI/CD pipelines. Each template includes AI-assisted implementation guides, discovery scripts, and self-healing capabilities.</p>
+                <div class="badges">
+                    <span class="badge">Playwright</span>
+                    <span class="badge">Selenium</span>
+                    <span class="badge">Cypress</span>
+                    <span class="badge">Appium</span>
+                    <span class="badge">k6</span>
+                    <span class="badge">OWASP ZAP</span>
+                    <span class="badge">GitHub Actions</span>
                 </div>
-                <!-- social links -->
-                <ul class="profile-social-links">
-                    <li><a target="_blank" href="https://www.linkedin.com/in/alandiegosilva">
-                            <i class="fa fa-lg fa-linkedin"></i>
-                        </a>
-                    </li>
-                    <li><a target="_blank" href="https://twitter.com/aquelecara">
-                            <i class="fa fa-lg fa-twitter"></i>
-                        </a>
-                    </li>
-                    <li><a target="_blank" href="https://github.com/4qu3l3c4r4">
-                            <i class="fa fa-lg fa-github-alt"></i>
-                        </a>
-                    </li>
-                    <li><a target="_blank" href="https://www.facebook.com/alanabusivo">
-                            <i class="fa fa-lg fa-facebook"></i>
-                        </a>
-                    </li>
-                </ul>
+            </div>
+            <div class="card">
+                <h4><a href="https://github.com/4qu3l3c4r4/qa-web-challenge" target="_blank">QA Web Challenge</a></h4>
+                <p>End-to-end Playwright test suite with Page Object Model, BDD structure, and CI integration — built as a QA automation challenge.</p>
+                <div class="badges">
+                    <span class="badge">Playwright</span>
+                    <span class="badge">TypeScript</span>
+                    <span class="badge">POM</span>
+                </div>
             </div>
         </div>
-    </div>
-</section>
-<div class="parallax-window" data-parallax="scroll" data-image-src="img/lisbon_1920x1080.jpg"></div>
-<section>
-    <div class="about-me">
-        <div class="text-center">
-        <img class="unselectable" src="img/about-me.png" height="100" width="550">
-        <br><br>
+    </section>
+
+    <!-- Published Articles -->
+    <section>
+        <h3>Published Articles</h3>
+        <div class="articles">
+            <a class="article-link" href="https://pt.linkedin.com/pulse/comparando-ferramentas-de-teste-automatizadas-selenium-alan-silva" target="_blank">
+                Comparando Ferramentas de Teste Automatizadas: Selenium, TestComplete, Ranorex e mais
+                <br><small>LinkedIn · Aug 2019</small>
+            </a>
+            <a class="article-link" href="https://pt.linkedin.com/pulse/selenium-vs-tricentis-tosca-tudo-que-voc%C3%AA-precisa-saber-alan-silva" target="_blank">
+                Selenium vs Tricentis Tosca: Tudo que você precisa saber
+                <br><small>LinkedIn · Jun 2019</small>
+            </a>
+            <a class="article-link" href="https://pt.linkedin.com/pulse/5-melhores-ferramentas-de-automa%C3%A7%C3%A3o-para-testar-android-alan-silva" target="_blank">
+                5 melhores ferramentas de automação para testar aplicativos Android
+                <br><small>LinkedIn · Feb 2019</small>
+            </a>
+            <a class="article-link" href="https://www.linkedin.com/pulse/desenvolvimento-orientado-comportamento-bdd-com-cucumber-alan-silva" target="_blank">
+                Desenvolvimento orientado a comportamento (BDD) com Cucumber
+                <br><small>LinkedIn · Nov 2018</small>
+            </a>
+            <a class="article-link" href="https://pt.linkedin.com/pulse/testes-automatizados-jenkins-recursos-plugins-e-dicas-alan-silva" target="_blank">
+                Testes automatizados no Jenkins: recursos, plugins e dicas
+                <br><small>LinkedIn · Jul 2018</small>
+            </a>
+            <a class="article-link" href="https://pt.linkedin.com/in/alandiegosilva/recent-activity/articles/" target="_blank">
+                View all articles →
+                <br><small>LinkedIn</small>
+            </a>
         </div>
-        <div class="clearfix"></div>
-        <div class="about-me__content" id="terminal-start">
-            <p>Last login: Tue Feb 11 08:42:11 2026 from amadora-qa-secure-net</p>
-<pre style="border: none;">
-         __|  __|_  )
-         _|  (     /   Amazon Linux AMI
-        ___|\___|___|
-Amazon Linux version 2018.10 is available.
-</pre>
-                    <br><br>
-                    <div class="command">
-                        <!-- email -->
-                        <p>echo $email</p>
-                        <span class="hideme">email: alan.diego.silva@outlook.com</span>
-                        <!-- phone -->
-                        <p>echo $phone</p>
-                        <span class="hideme">phone: (+351) 935 075 352</span>
-                        <!-- location -->
-                        <p>echo $location</p>
-                        <span class="hideme">Rua Duarte Pacheco Pereira 20, 4º Esq — Amadora, Lisbon, PT</span>
-                        <!-- summary -->
-                        <p>cat personal_statement.txt</p>
-                        <span class="hideme">Senior QA automation tester focused on Playwright E2E, API testing, CI/CD integration, and continuous quality improvements.</span>
-                        <!-- education -->
-                        <p>echo $education</p>
-                        <span class="hideme">IFSP • 2017<br>
-                        Technical Degree — Mobile Systems Development</span>
-			<!-- education -->
-                        <p>echo $education</p>
-                        <span class="hideme">SENAI • 2014 - 2016<br>
-                        Technical Degree — Networks Management</span>
-			<!-- education -->
-                        <p>echo $education</p>
-                        <span class="hideme">ETEPAM • 2014 - 2016<br>
-                        Technical Degree — Systems Development</span>
-			<!-- education -->
-                        <p>echo $education</p>
-                        <span class="hideme">UFPE • 2006 - 2012<br>
-                        Bachelors — Education</span>
-                    </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section>
+        <h3>Work Experience</h3>
+
+        <div class="job">
+            <div class="job-header">
+                <strong>QA Senior Automation Lead — Surepay</strong>
+                <span>Feb 2025 – Present</span>
+            </div>
+            <ul>
+                <li>Led entire QA function from strategy to execution, defining quality standards before development begins.</li>
+                <li>Architected Playwright-based E2E automation framework; integrated into Jenkins/GitHub CI/CD pipelines.</li>
+                <li>Managed and mentored distributed QA team; oversaw functional, API, performance, and scalability testing.</li>
+                <li>Investigated issues in Linux-based AWS environments using Kibana, Elastic, and shell tooling.</li>
+            </ul>
         </div>
+
+        <div class="job">
+            <div class="job-header">
+                <strong>QA Senior Automation Tester — Experis</strong>
+                <span>Dec 2024 – Feb 2025</span>
+            </div>
+            <ul>
+                <li>Built automation frameworks and delivered automated, exploratory, and manual test coverage.</li>
+                <li>Produced defect reports with root-cause analysis; integrated suites into CI pipelines.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <strong>Senior QA Automation Tester — BOOST IT Portugal</strong>
+                <span>May 2022 – Dec 2024</span>
+            </div>
+            <ul>
+                <li>Led automation strategy for E2E and API suites across Selenium, Cypress, Karate, and Playwright.</li>
+                <li>Designed test campaigns in Gherkin, partnering with product and engineering for pre-development coverage.</li>
+                <li>Managed bug lifecycles and executive reporting across HP ALM, JIRA, Azure DevOps, Jenkins, and GitLab.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <strong>Senior QA Automation Tester — SQS Portugal</strong>
+                <span>Mar 2021 – May 2022</span>
+            </div>
+            <ul>
+                <li>Delivered automation for BNP Paribas insurance using Selenium WebDriver with JUnit/TestNG and ANT.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <strong>QA Advanced Automation Tester — Altran (Capgemini)</strong>
+                <span>Aug 2019 – Mar 2021</span>
+            </div>
+            <ul>
+                <li>Built and maintained automation frameworks; ran performance testing and supported CI integrations.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <strong>QA Automation Tester — Accenture</strong>
+                <span>Mar 2017 – Jul 2019</span>
+            </div>
+            <ul>
+                <li>Automated functional tests for e-commerce and banking platforms (Santander, Maffre, Bradesco) on Salesforce.</li>
+                <li>Used Appium, Selenium, Tosca, Ranorex, UFT, and JMeter; integrated with Jenkins and Bamboo.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+        <h3>Education</h3>
+        <ul class="stacked">
+            <li>Technical Degree in Mobile Systems Development — IFSP, Brazil (2017)</li>
+            <li>Technical Degree in Networks Management — SENAI, Brazil (2014 – 2016)</li>
+            <li>Technical Degree in Systems Development — ETEPAM, Brazil (2014 – 2016)</li>
+            <li>Bachelors in Education — UFPE, Brazil (2006 – 2012) · GPA 9.0</li>
+        </ul>
+    </section>
+
+    <!-- Certifications -->
+    <section>
+        <h3>Certifications</h3>
+        <ul class="stacked">
+            <li>SCRUM Fundamentals Certified (SFC) — SCRUMstudy (2018)</li>
+            <li>DevOps Essentials Professional Certificate (DEPCP) — Certiproof (2020)</li>
+            <li>Scrum Foundation Professional Certificate (SFPC) — Certiproof (2020)</li>
+            <li>Kanban Foundation Certificate — Kanban Institute (2020)</li>
+            <li>Test Design Specialist Level 1 &amp; 2 — Tricentis (2018)</li>
+            <li>Automation Specialist Level 1 &amp; 2 — Tricentis (2018)</li>
+            <li>Automation Engineer Level 1 — Tricentis (2018)</li>
+            <li>B2 English Level — EF Education First (2018)</li>
+            <li>ITIL V3 — Fundação Bradesco (2016)</li>
+            <li>BPM — Fundação Bradesco (2016)</li>
+        </ul>
+    </section>
+
+    <!-- Languages -->
+    <section>
+        <h3>Languages</h3>
+        <ul class="stacked">
+            <li>Portuguese — Native</li>
+            <li>English — Professional working proficiency (B2)</li>
+        </ul>
+    </section>
+
 </div>
-</section>
-<div class="parallax-window-half" data-parallax="scroll" data-image-src="img/test-oct.png"></div>
-<section class="flx-center">
-    <div class="text-center">
 
-	<!-- Block 4 (SHA-256 blockchain) -->
-        <div class="one-block latest-block">
-        <p class="h4 text-center">Block #: 004</p>
-        <p><label>Data:</label></p>
-        <div class="block-data">
-            <p>
-            <label>Title:</label><b>QA Senior Automation Lead</b></p>
-            <p>
-            <label>Company:</label>Surepay</p>
-            <p>
-            <label>Stack:</label>Playwright, JMeter, Postman, TestRail, JIRA, Confluence, AWS, Kibana, Elastic</p>
-            <p>
-            <label>Time:</label>Feb 2025 - Present</p>
-        </div>
-        <div>
-            <br>
-            <p class="truncate">
-            <small><label>Hash: </label>c74d6b6d6a693d00e3bb0c4a6bf7c7bda4eb8c8ab5a8e94a6c8f9a6b6d5e1c22</small>
-            <br>
-            <small><label>Previous Hash: </label>a43d1bf7a67c2d45f9b3c2de7a5d1f2b8c9d1e7f0b7c8d9e1a2b3c4d5e6f708</small>
-            </p>
-        </div>
-        </div>
-	    
-	    
-        <!-- Block 3 (SHA-256 blockchain) -->
-        <div class="one-block latest-block">
-        <p class="h4 text-center">Block #: 003</p>
-        <p><label>Data:</label></p>
-        <div class="block-data">
-            <p>
-            <label>Title:</label><b>QA Senior Automation Tester</b></p>
-            <p>
-            <label>Company:</label>Experis</p>
-            <p>
-            <label>Stack:</label>Playwright, JIRA, Confluence, TestRail</p>
-            <p>
-            <label>Time:</label>Dec 2024 - Feb 2025</p>
-        </div>
-        <div>
-            <br>
-            <p class="truncate">
-            <small><label>Hash: </label>9af13b6c1de4f8a0c3d7b2a1f4e5c6d7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3</small>
-            <br>
-            <small><label>Previous Hash: </label>c74d6b6d6a693d00e3bb0c4a6bf7c7bda4eb8c8ab5a8e94a6c8f9a6b6d5e1c22</small>
-            </p>
-        </div>
-        </div>
+<footer>
+    &copy; 2026 Alan Diego Silva &middot; Lisbon, Portugal
+</footer>
 
-        <!-- Block 2 (SHA-256 blockchain) -->
-        <div class="one-block latest-block">
-        <p class="h4 text-center">Block #: 002</p>
-        <p><label>Data:</label></p>
-        <div class="block-data">
-            <p>
-            <label>Title:</label><b>Senior QA Automation Tester</b></p>
-            <p>
-            <label>Company:</label>BOOST IT Portugal</p>
-            <p>
-            <label>Stack:</label>Selenium WebDriver, Cucumber, Cypress, Karate, Postman, Playwright, HP ALM, JIRA, Azure DevOps, Bugzilla, Jenkins, GitLab</p>
-            <p>
-            <label>Time:</label>May 2022 - Dec 2024</p>
-        </div>
-        <div>
-            <br>
-            <p class="truncate">
-            <small><label>Hash: </label>6f2c4b8d9e1a3c5b7d9f1a2b3c4d5e6f7081a2b3c4d5e6f7089abcedf123456</small>
-            <br>
-            <small><label>Previous Hash: </label>9af13b6c1de4f8a0c3d7b2a1f4e5c6d7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3</small>
-            </p>
-        </div>
-        </div>
-	    
-        <br>
-        <!-- Block 1 (SHA-256 blockchain) -->
-        <div class="one-block">
-        <p class="h4 text-center">Block #: 001</p>
-        <p><label>Data:</label></p>
-        <div class="block-data">
-            <p>
-            <label>Title:</label><b>Senior QA Automation Tester</b></p>
-            <p>
-            <label>Company:</label>SQS Portugal</p>
-            <p>
-            <label>Stack:</label>Selenium WebDriver, JUnit/TestNG, ANT, Jenkins</p>
-            <p>
-            <label>Time:</label>Mar 2021 - May 2022</p>
-        </div>
-        <div>
-		
-            <br>
-            <p class="truncate">
-            <small><label>Hash: </label>3c1d2e4f5a6b7c8d9e0f1a2b3c4d5e6f7089abcde1234567890fedcba987654</small>
-            <br>
-            <small><label>Previous Hash: </label>6f2c4b8d9e1a3c5b7d9f1a2b3c4d5e6f7081a2b3c4d5e6f7089abcedf123456</small>
-            </p>
-        </div>
-        </div>
-
-        <div class="text-center h5">SHA-256 blockchain</div>
-    </div>
-</section>
-<div class="parallax-window" data-parallax="scroll" data-image-src="img/test-oct-6.png"></div>
-<!-- =================== script =================== -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min.js"></script>
-<script src="lib/parallax.js-1.4.2/parallax.min.js"></script>
-<!-- Latest compiled and minified JavaScript -->
-
-<!-- particles js -->
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-<!-- bootstrap 4.0.0-beta.2 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh" crossorigin="anonymous"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ" crossorigin="anonymous"></script>
-
-<!-- main js file -->
-<script src="js/main.js"></script>
-
-<script>
-    $(document).ready(function() {
-        styleDefault();
-        $('#changestyle .dropdown-menu a').click(function(){
-            var style = $(this).data('val');
-            switch(style) {
-                case 'default':
-                    styleDefault();
-                     break;
-                case 'space':
-                    styleSpace();
-                    break;
-                case 'snow':
-                    styleSnow();
-                    break;
-                default:
-                    styleDefault();
-            }
-            $('#selstyle').text($(this).text());
-        });
-        /*-------------------------------
-            terminal linux style
-        -------------------------------*/
-        var about_me_content_displayed = false;
-        var $lines = $('.command p');
-        $lines.hide();
-        var lineContents = [];
-        var output = [];
-        var terminal = function() {
-            var skip = 0;
-            typeLine = function(idx) {
-                idx == null && (idx = 0);
-                var element = $lines.eq(idx);
-                var content = lineContents[idx];
-                if(typeof content == "undefined") {
-                    $('.skip').hide();
-                    return;
-                }
-                var charIdx = 0;
-                var typeChar = function() {
-                    var rand = Math.round(Math.random() * 150) + 20;
-                    setTimeout(function() {
-                        var char = content[charIdx++];
-                        element.append(char);
-                        if(typeof char !== "undefined")
-                            typeChar();
-                        else {
-                            element.append('<br/><span class="output">' + output[idx] + '</span>');
-                            element.removeClass('active');
-                            typeLine(++idx);
-                        }
-                    }, skip ? 0 : rand);
-                }
-                element.append('[ec2-user@ip-127-0-0-1 ~]$ ').addClass('active');
-                typeChar();
-            }
-            $lines.each(function(i) {
-                lineContents[i] = $(this).text();
-                output[i] = $(this).next('span').html();
-                $(this).text('').show();
-            });
-            typeLine();
-        }
-        $(window).scroll(function() {
-            var hT = $('#terminal-start').offset().top,
-                hH = $('#terminal-start').outerHeight(),
-                wH = $(window).height(),
-                wS = $(this).scrollTop() - 250;
-            if (wS > (hT+hH-wH) && !about_me_content_displayed) {
-                about_me_content_displayed = true;
-                terminal();
-            }
-        });// end terminal style -------
-        $('section').each(function() {
-            $('.slider-navigation').prepend('<div class="tick"></div>');
-        });
-        $('.tick').on('click', function() {
-            var tickIndex = $(this).index();
-            $('body').scrollTop($(window).height() * tickIndex);
-        });
-        updatePos();
-    }); // end document ready -------
-    var isDragging = false;
-    var sliderTop, pointerPos, currentSection;
-    var bodyHeight = $('body').height();
-    var sliderHeight = $('.slider-navigation').height();
-    var elementHeight = $('section').height();
-    var sectionAmount = $('section').length;
-    var scale = (bodyHeight - (elementHeight)) / (sliderHeight - $('.nav-pointer').outerHeight());
-    var waitForFinalEvent = (function() {
-        var timers = {};
-        return function(callback, ms, uniqueId) {
-            if (!uniqueId) {
-                uniqueId = "resize";
-            }
-            if (timers[uniqueId]) {
-                clearTimeout(timers[uniqueId]);
-            }
-            timers[uniqueId] = setTimeout(callback, ms);
-        };
-    })();
-    function updatePos() {
-        currentSection = $(window).scrollTop() / elementHeight;
-        currentSectionNum = Math.ceil(currentSection + 0.01);
-        sliderTop = $(window).scrollTop() / scale;
-        $('.nav-pointer').css('top', sliderTop).text(currentSectionNum + '/' + sectionAmount);
-    }
-    function sliderMove(e) {
-        $('body').scrollTop(parseInt(e) * scale);
-    }
-    $(window).scroll(function() {
-        if (!isDragging) {
-            updatePos();
-        }
-    });
-    $(window).resize(function() {
-        waitForFinalEvent(function() {
-            bodyHeight = $('body').height();
-            sliderHeight = $('.slider-navigation').height();
-            elementHeight = $('section').height();
-            sectionAmount = $('section').length;
-            scale = (bodyHeight - (elementHeight)) / (sliderHeight - $('.nav-pointer').outerHeight());
-            updatePos();
-        }, 500, "resizing");
-    });
-    // $(".draggable").draggable({
-    //  axis: "y",
-    //  containment: "parent",
-    //  start: function() {
-    //      isDragging = true;
-    //      $('body').addClass('dragging');
-    //  },
-    //  drag: function() {
-    //      pointerPos = $(this).css('top');
-    //      sliderMove(pointerPos);
-    //      updatePos();
-    //  },
-    //  stop: function() {
-    //      isDragging = false;
-    //      $('body').removeClass('dragging');
-    //  }
-    // });
-    // Steve Jobs Quotes
-    console.log("\n \t Your work is going to fill a large part of your life,\n and the only way to be "+
-                "truly satisfied is to do what you \n believe is great work. And the only way to do great"+
-                " work \n is to love what you do. If you haven't found it yet, keep \n looking. Don't settle."+
-                " As with all matters of the heart, \n you'll know when you find it.\n\n\n \t\t\t\t\t\t\t\t\t\t\t "+
-                "Steve Jobs \n\n");
-</script>
 </body>
 </html>
